@@ -80,7 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function initBookingPage() {
         const date = currentService === 'turf' ? turfDateInput.value : swimDateInput.value;
-        const rawSlots = currentService === 'turf' ? (JSON.parse(localStorage.getItem('k6_tslots')) || DEFAULT_TSLOTS) : (JSON.parse(localStorage.getItem('k6_sslots')) || DEFAULT_SSLOTS);
+        const rawSlots = currentService === 'turf' ? (JSON.parse(localStorage.getItem('turfwar_tslots')) || DEFAULT_TSLOTS) : (JSON.parse(localStorage.getItem('turfwar_sslots')) || DEFAULT_SSLOTS);
         const containers = currentService === 'turf' ? turfSlots : swimSlots;
         
         const bookedEntries = allBookings.filter(b => b.date === date && b.type === currentService && b.status !== 'cancelled');
@@ -166,8 +166,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const price = confirmModal.dataset.finalPrice;
             document.getElementById('qr-price').textContent = price;
             const cleanPrice = price.replace(/[^0-9]/g, '');
-            const upi = `upi://pay?pa=dummy@upi&pn=K6%20Turf&am=${cleanPrice}&cu=INR`;
-            document.getElementById('qr-image').src = 'payment qr.jpeg';
+            const upi = `upi://pay?pa=dummy@upi&pn=Turfwar%20Turf&am=${cleanPrice}&cu=INR`;
+            document.getElementById('qr-image').src = 'payment_qr.png';
             qrModal.classList.add('active');
         };
     }

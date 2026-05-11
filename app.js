@@ -67,10 +67,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Update header text
         if (viewName === 'turf1') {
-            document.querySelector('#turf-view h1').textContent = 'K6 Turf 1';
+            document.querySelector('#turf-view h1').textContent = 'Turfwar Turf 1';
             document.body.className = 'turf-theme';
         } else if (viewName === 'turf2') {
-            document.querySelector('#turf-view h1').textContent = 'K6 Turf 2';
+            document.querySelector('#turf-view h1').textContent = 'Turfwar Turf 2';
             document.body.className = 'turf-theme';
         }
         
@@ -137,7 +137,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function initBookingPage() {
         const date = currentService.startsWith('turf') ? turfDateInput.value : swimDateInput.value;
-        const rawSlots = currentService.startsWith('turf') ? (JSON.parse(localStorage.getItem('k6_tslots')) || DEFAULT_TSLOTS) : (JSON.parse(localStorage.getItem('k6_sslots')) || DEFAULT_SSLOTS);
+        const rawSlots = currentService.startsWith('turf') ? (JSON.parse(localStorage.getItem('turfwar_tslots')) || DEFAULT_TSLOTS) : (JSON.parse(localStorage.getItem('turfwar_sslots')) || DEFAULT_SSLOTS);
         const containers = currentService.startsWith('turf') ? turfSlots : swimSlots;
         
         const bookedEntries = allBookings.filter(b => b.date === date && b.type === currentService && b.status !== 'cancelled');
@@ -263,7 +263,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const endTime = startTime + (duration * 60);
         
         selectedSlotTimes = [];
-        const rawSlots = JSON.parse(localStorage.getItem('k6_tslots')) || DEFAULT_TSLOTS;
+        const rawSlots = JSON.parse(localStorage.getItem('turfwar_tslots')) || DEFAULT_TSLOTS;
         rawSlots.forEach(time => {
             const slotStart = timeToMinutes(time.split(' - ')[0]);
             // Add all slots that fall within this duration
@@ -386,8 +386,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const price = confirmModal.dataset.finalPrice;
             document.getElementById('qr-price').textContent = price;
             const cleanPrice = price.replace(/[^0-9]/g, '');
-            const upi = `upi://pay?pa=dummy@upi&pn=K6%20Turf&am=${cleanPrice}&cu=INR`;
-            document.getElementById('qr-image').src = 'payment qr.jpeg';
+            const upi = `upi://pay?pa=dummy@upi&pn=Turfwar%20Turf&am=${cleanPrice}&cu=INR`;
+            document.getElementById('qr-image').src = 'payment_qr.png';
             qrModal.classList.add('active');
         };
     }

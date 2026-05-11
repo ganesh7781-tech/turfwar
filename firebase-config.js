@@ -8,13 +8,13 @@ import { getAuth } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth
 import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-analytics.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyCPoJKEu74c5tIQ6IQb0hvH8XVMecOjDCA",
-  authDomain: "my-maestloper.firebaseapp.com",
-  projectId: "my-maestloper",
-  storageBucket: "my-maestloper.firebasestorage.app",
-  messagingSenderId: "820347563596",
-  appId: "1:820347563596:web:37fa4ae052f5e356948ee9",
-  measurementId: "G-LSJ5BNEL8T"
+  apiKey: "AIzaSyAQkmPW10JdbfAbPM8755YFZL96NXBy0Ro",
+  authDomain: "random-aa3a9.firebaseapp.com",
+  projectId: "random-aa3a9",
+  storageBucket: "random-aa3a9.firebasestorage.app",
+  messagingSenderId: "390109635063",
+  appId: "1:390109635063:web:d9943814fc99dc33688ef2",
+  measurementId: "G-TQ68ND1W0K"
 };
 
 // Initialize Firebase

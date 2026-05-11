@@ -5,8 +5,8 @@ window.onerror = function(m, u, l) { alert("Admin Pro Error: " + m); return fals
 const DEFAULT_TSLOTS = ['07:00 AM - 09:00 AM', '09:00 AM - 11:00 AM', '11:00 AM - 01:00 PM', '12:00 PM - 01:00 PM', '01:00 PM - 02:00 PM', '02:00 PM - 03:00 PM', '03:00 PM - 04:00 PM', '04:00 PM - 05:00 PM', '05:00 PM - 06:00 PM', '06:00 PM - 07:00 PM', '07:00 PM - 08:00 PM', '08:00 PM - 09:00 PM', '09:00 PM - 10:00 PM', '10:00 PM - 11:00 PM', '11:00 PM - 12:00 AM', '12:00 AM - 01:00 AM'];
 const DEFAULT_SSLOTS = ['07:00 AM - 08:00 AM', '08:00 AM - 09:00 AM', '09:00 AM - 10:00 AM', '10:00 AM - 11:00 AM', '03:00 PM - 04:00 PM', '04:00 PM - 05:00 PM', '05:00 PM - 06:00 PM', '06:00 PM - 07:00 PM', '07:00 PM - 08:00 PM', '08:00 PM - 09:00 PM'];
 
-let TSLOTS = JSON.parse(localStorage.getItem('k6_tslots')) || [...DEFAULT_TSLOTS];
-let SSLOTS = JSON.parse(localStorage.getItem('k6_sslots')) || [...DEFAULT_SSLOTS];
+let TSLOTS = JSON.parse(localStorage.getItem('turfwar_tslots')) || [...DEFAULT_TSLOTS];
+let SSLOTS = JSON.parse(localStorage.getItem('turfwar_sslots')) || [...DEFAULT_SSLOTS];
 let bp = 700;
 let allBookings = [];
 
@@ -38,8 +38,8 @@ function isOverlapping(slotRange, bookingTime, bookingDuration) {
 
 // ATTACH FUNCTIONS TO WINDOW FOR HTML CALLS
 window.doLogin = () => {
-    if (document.getElementById('pw').value === 'k6admin') {
-        sessionStorage.setItem('k6_auth', 'true');
+    if (document.getElementById('pw').value === 'turfwaradmin') {
+        sessionStorage.setItem('turfwar_auth', 'true');
         document.getElementById('login').style.display = 'none';
         document.getElementById('main').style.display = 'block';
         initFirebase();
@@ -235,8 +235,8 @@ window.manageSlots = () => {
 
 window.deleteSlot = (index) => {
     const type = document.getElementById('stype').value;
-    if (type.startsWith('turf')) { TSLOTS.splice(index, 1); localStorage.setItem('k6_tslots', JSON.stringify(TSLOTS)); }
-    else { SSLOTS.splice(index, 1); localStorage.setItem('k6_sslots', JSON.stringify(SSLOTS)); }
+    if (type.startsWith('turf')) { TSLOTS.splice(index, 1); localStorage.setItem('turfwar_tslots', JSON.stringify(TSLOTS)); }
+    else { SSLOTS.splice(index, 1); localStorage.setItem('turfwar_sslots', JSON.stringify(SSLOTS)); }
     window.manageSlots(); window.showSch();
 };
 
@@ -244,8 +244,8 @@ window.addNewSlot = () => {
     const time = document.getElementById('new-slot-time').value;
     if (!time) return alert("Enter time");
     const type = document.getElementById('stype').value;
-    if (type.startsWith('turf')) { TSLOTS.push(time); localStorage.setItem('k6_tslots', JSON.stringify(TSLOTS)); }
-    else { SSLOTS.push(time); localStorage.setItem('k6_sslots', JSON.stringify(SSLOTS)); }
+    if (type.startsWith('turf')) { TSLOTS.push(time); localStorage.setItem('turfwar_tslots', JSON.stringify(TSLOTS)); }
+    else { SSLOTS.push(time); localStorage.setItem('turfwar_sslots', JSON.stringify(SSLOTS)); }
     document.getElementById('new-slot-time').value = '';
     window.manageSlots(); window.showSch();
 };
@@ -253,8 +253,8 @@ window.addNewSlot = () => {
 window.resetSlots = () => {
     if(confirm("Reset to default slots?")) {
         const type = document.getElementById('stype').value;
-        if(type.startsWith('turf')) { TSLOTS = [...DEFAULT_TSLOTS]; localStorage.removeItem('k6_tslots'); }
-        else { SSLOTS = [...DEFAULT_SSLOTS]; localStorage.removeItem('k6_sslots'); }
+        if(type.startsWith('turf')) { TSLOTS = [...DEFAULT_TSLOTS]; localStorage.removeItem('turfwar_tslots'); }
+        else { SSLOTS = [...DEFAULT_SSLOTS]; localStorage.removeItem('turfwar_sslots'); }
         window.manageSlots(); window.showSch();
     }
 };
@@ -394,7 +394,7 @@ window.exportCSV = () => {
 };
 
 // INITIAL AUTH CHECK
-if(sessionStorage.getItem('k6_auth') === 'true') {
+if(sessionStorage.getItem('turfwar_auth') === 'true') {
     document.getElementById('login').style.display = 'none';
     document.getElementById('main').style.display = 'block';
     initFirebase();
