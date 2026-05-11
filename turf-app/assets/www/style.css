@@ -585,28 +585,4 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     }
 }
 
-/* Floating Help Button */
-.floating-help-btn {
-    position: fixed;
-    bottom: 2rem;
-    right: 2rem;
-    background-color: var(--primary);
-    color: white;
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.75rem;
-    box-shadow: var(--shadow-lg);
-    z-index: 100;
-    transition: var(--transition);
-    text-decoration: none;
-}
 
-.floating-help-btn:hover {
-    background-color: var(--primary-hover);
-    transform: scale(1.05);
-    box-shadow: var(--shadow-glow);
-}
